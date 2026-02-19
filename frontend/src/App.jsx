@@ -7,10 +7,12 @@ import Register from '@/pages/Register'
 import PollList from '@/pages/PollList'
 import PollDetail from '@/pages/PollDetail'
 import CreatePoll from '@/pages/CreatePoll'
+import EditPoll from '@/pages/EditPoll'
+import UserProfile from '@/pages/UserProfile'
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth()
-  
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -21,13 +23,13 @@ const ProtectedRoute = ({ children }) => {
       </div>
     )
   }
-  
+
   return user ? children : <Navigate to="/login" replace />
 }
 
 const PublicRoute = ({ children }) => {
   const { user, loading } = useAuth()
-  
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -38,13 +40,13 @@ const PublicRoute = ({ children }) => {
       </div>
     )
   }
-  
+
   return !user ? children : <Navigate to="/polls" replace />
 }
 
 const AppRoutes = () => {
   const { user } = useAuth()
-  
+
   return (
     <>
       {user && <Header />}
@@ -72,6 +74,16 @@ const AppRoutes = () => {
         <Route path="/create-poll" element={
           <ProtectedRoute>
             <CreatePoll />
+          </ProtectedRoute>
+        } />
+        <Route path="/poll/:id/edit" element={
+          <ProtectedRoute>
+            <EditPoll />
+          </ProtectedRoute>
+        } />
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <UserProfile />
           </ProtectedRoute>
         } />
         <Route path="/" element={<Navigate to="/polls" replace />} />
